@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Events & Achievements – The TVS School</title>
+  <meta name="description" content="Explore The TVS School's events, achievements, photo gallery, and event calendar." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/interactive.css" />
+  <style>
+    /* Achievements */
+    .achievements-section { padding: 90px 0; }
+    .achievement-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .achievement-card {
+      background: var(--white); border-radius: var(--radius-md); padding: 36px 28px;
+      border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm);
+      transition: var(--transition); text-align: center;
+    }
+    .achievement-card:hover { box-shadow: var(--shadow-md); transform: translateY(-5px); }
+    .achievement-card .trophy { font-size: 2.8rem; margin-bottom: 14px; }
+    .achievement-card h4 { font-size: 1rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 8px; }
+    .achievement-card p { font-size: 0.84rem; color: var(--text-body); margin-bottom: 12px; }
+    .achievement-year { font-family: var(--font-heading); font-size: 0.75rem; font-weight: 700; color: var(--gold); letter-spacing: 0.1em; }
+
+    /* Upcoming Events */
+    .events-section { padding: 90px 0; background: var(--soft-bg); }
+    .events-list { display: flex; flex-direction: column; gap: 20px; max-width: 860px; margin: 0 auto; }
+    .event-row {
+      background: var(--white); border-radius: var(--radius-md);
+      padding: 28px 32px; border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm); display: flex; gap: 28px;
+      align-items: center; transition: var(--transition);
+    }
+    .event-row:hover { box-shadow: var(--shadow-md); transform: translateX(4px); border-color: var(--blue-mid); }
+    .event-date-box { min-width: 70px; background: var(--blue-deep); border-radius: var(--radius-sm); padding: 12px 10px; text-align: center; color: var(--white); }
+    .event-date-box .month { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; opacity: 0.8; }
+    .event-date-box .day { font-size: 2rem; font-weight: 900; line-height: 1; }
+    .event-row-body { flex: 1; }
+    .event-row-body h4 { font-size: 1rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 6px; }
+    .event-row-body p { font-size: 0.86rem; color: var(--text-body); }
+    .event-badge {
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em;
+      padding: 4px 12px; border-radius: 50px;
+    }
+    .badge-upcoming { background: rgba(26,63,159,0.1); color: var(--blue-mid); }
+    .badge-cultural { background: rgba(201,148,26,0.12); color: var(--gold); }
+    .badge-sports { background: rgba(22,163,74,0.1); color: #16a34a; }
+    .badge-academic { background: rgba(168,85,247,0.1); color: #7c3aed; }
+
+    /* Gallery */
+    .gallery-section { padding: 90px 0; }
+    .gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    .gallery-item {
+      border-radius: var(--radius-md); overflow: hidden;
+      aspect-ratio: 1; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative; transition: var(--transition);
+      border: 1px solid var(--gray-200);
+    }
+    .gallery-item:hover { transform: scale(1.03); box-shadow: var(--shadow-md); }
+    .gallery-item.c1 { background: linear-gradient(135deg, #0d2a6e, #1a3f9f); }
+    .gallery-item.c2 { background: linear-gradient(135deg, #c9941a, #f0b429); }
+    .gallery-item.c3 { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+    .gallery-item.c4 { background: linear-gradient(135deg, #0d9488, #14b8a6); }
+    .gallery-item.c5 { background: linear-gradient(135deg, #dc2626, #ef4444); }
+    .gallery-item.c6 { background: linear-gradient(135deg, #16a34a, #22c55e); }
+    .gallery-item.c7 { background: linear-gradient(135deg, #d97706, #fbbf24); }
+    .gallery-item.c8 { background: linear-gradient(135deg, #0369a1, #0ea5e9); }
+    .gallery-emoji { font-size: 3rem; }
+    .gallery-placeholder { font-weight: 700; color: var(--blue-mid); opacity: 0.5; }
+    .gallery-label { position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.55); color: #fff; font-size: 0.78rem; font-weight: 600; padding: 8px 12px; text-align: center; font-family: var(--font-heading); }
+
+    /* Static Calendar */
+    .calendar-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .cal-item {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-md); padding: 24px 20px; color: var(--white);
+      transition: var(--transition);
+    }
+    .cal-item:hover { background: rgba(255,255,255,0.18); transform: translateY(-3px); }
+    .cal-month { font-family: var(--font-heading); font-size: 0.72rem; font-weight: 700; color: var(--gold-light); letter-spacing: 0.12em; margin-bottom: 8px; }
+    .cal-item h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
+    .cal-item p { font-size: 0.8rem; opacity: 0.7; }
+
+    @media (max-width: 1024px) { .gallery-grid { grid-template-columns: repeat(3,1fr); } }
+    @media (max-width: 768px) {
+      .achievement-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2,1fr); }
+      .calendar-grid { grid-template-columns: 1fr 1fr; }
+      .event-row { flex-direction: column; gap: 16px; }
+    }
+    @media (max-width: 480px) {
+      .achievement-grid { grid-template-columns: 1fr; }
+      .calendar-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><img src="Screenshot 2026-05-10 172615.png" alt="The TVS School Logo" class="logo-img" /></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="academics.html" class="nav-link">Academics</a>
+        <a href="infrastructure.html" class="nav-link">Infrastructure</a>
+        <a href="admissions.html" class="nav-link">Admissions</a>
+        <a href="events.html" class="nav-link active">Events</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="admissions.html" class="nav-cta-btn">Apply Now</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <section class="page-hero">
+    <div class="page-hero-content container">
+      <h1>Events &amp; Achievements</h1>
+      <p>Celebrating excellence, milestones, and the vibrant spirit of The TVS School community.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Events</span></div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section class="achievements-section" id="achievements">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Pride &amp; Glory</span>
+        <h2 class="section-title">Our Achievements</h2>
+        <p class="section-subtitle">Celebrating the hard work and brilliance of our students</p>
+      </div>
+      <div class="achievement-grid">
+        <div class="achievement-card"><div class="trophy">🤖</div><h4>District Robotics Champions</h4><p>First place at the District Robotics Olympiad 2026, beating 40+ teams.</p><div class="achievement-year">2026</div></div>
+        <div class="achievement-card"><div class="trophy">🏆</div><h4>State Board Toppers</h4><p>5 students ranked in the top 50 statewide in the Class 12 board examinations.</p><div class="achievement-year">2025</div></div>
+        <div class="achievement-card"><div class="trophy">🎭</div><h4>National Drama Festival</h4><p>Best Play Award at the National Inter-School Drama Festival, Chennai.</p><div class="achievement-year">2025</div></div>
+        <div class="achievement-card"><div class="trophy">🏃</div><h4>State Athletics Gold</h4><p>Gold medal in 400m relay at the Tamil Nadu State School Athletics Championship.</p><div class="achievement-year">2024</div></div>
+        <div class="achievement-card"><div class="trophy">🎨</div><h4>State Level Art Competition</h4><p>Three students won top prizes in the Tamil Nadu State Art & Culture Festival.</p><div class="achievement-year">2024</div></div>
+        <div class="achievement-card"><div class="trophy">📚</div><h4>Science Olympiad Winners</h4><p>School team won the zonal Science Olympiad, progressing to the state finals.</p><div class="achievement-year">2024</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UPCOMING EVENTS -->
+  <section class="events-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">What's Coming</span>
+        <h2 class="section-title">Upcoming Events</h2>
+        <p class="section-subtitle">Mark your calendar — exciting programs throughout the year</p>
+      </div>
+      <div class="events-list">
+        <div class="event-row">
+          <div class="event-date-box"><div class="month">JUN</div><div class="day">15</div></div>
+          <div class="event-row-body">
+            <span class="event-badge badge-cultural">Cultural</span>
+            <h4>Annual Cultural Fest 2026</h4>
+            <p>A grand celebration featuring music, dance, theatre, and art exhibitions from all departments.</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date-box"><div class="month">JUL</div><div class="day">10</div></div>
+          <div class="event-row-body">
+            <span class="event-badge badge-upcoming">Camp</span>
+            <h4>Value Education Camp</h4>
+            <p>A 3-day residential camp for Grades 8–10 focused on leadership, moral values, and team building.</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date-box"><div class="month">AUG</div><div class="day">5</div></div>
+          <div class="event-row-body">
+            <span class="event-badge badge-academic">Academic</span>
+            <h4>Inter-School Science Symposium</h4>
+            <p>Teams from 20+ schools present research projects — our students will compete in 5 categories.</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date-box"><div class="month">SEP</div><div class="day">20</div></div>
+          <div class="event-row-body">
+            <span class="event-badge badge-sports">Sports</span>
+            <h4>Annual Sports Day 2026</h4>
+            <p>Track &amp; field events, team sports finals, and the prestigious House Championship Trophy.</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date-box"><div class="month">OCT</div><div class="day">12</div></div>
+          <div class="event-row-body">
+            <span class="event-badge badge-cultural">Cultural</span>
+            <h4>Robotics Olympiad 2026</h4>
+            <p>District-level robotics competition hosted by The TVS School — open to all schools in the district.</p>
+          </div>
+        </div>
+        <div class="event-row">
+          <div class="event-date-box"><div class="month">DEC</div><div class="day">18</div></div>
+          <div class="event-row-body">
+            <span class="event-badge badge-upcoming">Annual</span>
+            <h4>Graduation &amp; Prize Giving Ceremony</h4>
+            <p>A proud evening honoring graduating students, toppers, and achievers across all categories.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="gallery-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Memories</span>
+        <h2 class="section-title">Photo Gallery</h2>
+        <p class="section-subtitle">Click any photo to view — moments that define our school spirit</p>
+      </div>
+      <div class="gallery-grid">
+        <!-- Replace these with actual school photos -->
+        <div class="gallery-item" style="background:#eef2ff;"><div class="gallery-placeholder">📸 Upload Photo</div><div class="gallery-label">School Event</div></div>
+        <div class="gallery-item" style="background:#fff7ed;"><div class="gallery-placeholder">📸 Upload Photo</div><div class="gallery-label">Academic Excellence</div></div>
+        <div class="gallery-item" style="background:#f0fdf4;"><div class="gallery-placeholder">📸 Upload Photo</div><div class="gallery-label">Sports Meet</div></div>
+        <div class="gallery-item" style="background:#faf5ff;"><div class="gallery-placeholder">📸 Upload Photo</div><div class="gallery-label">Cultural Day</div></div>
+        <div class="gallery-item" style="background:#fff1f2;"><div class="gallery-placeholder">📸 Upload Photo</div><div class="gallery-label">Science Fair</div></div>
+        <div class="gallery-item" style="background:#ecfdf5;"><div class="gallery-placeholder">📸 Upload Photo</div><div class="gallery-label">Student Life</div></div>
+      </div>
+      <div style="margin-top:24px; text-align:center; padding:20px; border:2px dashed var(--gray-400); border-radius:var(--radius-md);">
+        <p style="font-weight:700; color:var(--blue-deep);">💡 Need to add photos? Simply replace these colorful boxes with your school photos!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALENDAR -->
+  <section class="calendar-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Academic Year 2026–27</span>
+        <h2 class="section-title">Event Calendar</h2>
+        <p class="section-subtitle">A snapshot of key dates across the academic year</p>
+      </div>
+      <div class="calendar-grid">
+        <div class="cal-item"><div class="cal-month">JUNE 2026</div><h4>New Academic Year Begins</h4><p>Orientation for new students and parents on June 1.</p></div>
+        <div class="cal-item"><div class="cal-month">JULY 2026</div><h4>Value Education Camp</h4><p>3-day residential camp for secondary students.</p></div>
+        <div class="cal-item"><div class="cal-month">AUGUST 2026</div><h4>Independence Day Celebrations</h4><p>Flag hoisting, march past, and patriotic cultural programs.</p></div>
+        <div class="cal-item"><div class="cal-month">SEPTEMBER 2026</div><h4>First Term Examinations</h4><p>Assessments for Grades 1–12 followed by parent-teacher meetings.</p></div>
+        <div class="cal-item"><div class="cal-month">OCTOBER 2026</div><h4>Robotics Olympiad</h4><p>District-level competition hosted at TVS School campus.</p></div>
+        <div class="cal-item"><div class="cal-month">DECEMBER 2026</div><h4>Annual Day &amp; Prize Giving</h4><p>Grand annual celebration of student achievements and talent.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="Screenshot 2026-05-10 172615.png" alt="The TVS School" class="footer-logo" />
+          <p>Shaping bright futures through excellence in education, values, and holistic development.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="about.html">About Us</a></li><li><a href="academics.html">Academics</a></li><li><a href="infrastructure.html">Infrastructure</a></li><li><a href="admissions.html">Admissions</a></li><li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-links"><h4>Events</h4><ul><li><a href="#achievements">Achievements</a></li><li><a href="#upcoming">Upcoming Events</a></li><li><a href="#gallery">Photo Gallery</a></li><li><a href="#calendar">Event Calendar</a></li></ul></div>
+        <div class="footer-contact"><h4>Contact Us</h4><p>📍 The TVS School, Madurai, Tamil Nadu</p><p>📞 +91 98765 43210</p><p>✉️ info@tvsschool.edu.in</p><p>🕐 Mon–Sat: 8:00 AM – 4:00 PM</p></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 The TVS School. All rights reserved.</p>
+        <p>Website Demo Designed by <strong>Ahamed &amp; CO</strong></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

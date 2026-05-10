@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admissions – The TVS School</title>
+  <meta name="description" content="Apply to The TVS School for 2026-27. Step-by-step admission guide, eligibility criteria, and online application form." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/interactive.css" />
+  <style>
+    /* ── Admissions Page ── */
+    .steps-section { padding: 90px 0; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: steps; }
+    .step-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 36px 24px;
+      text-align: center;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+      position: relative;
+    }
+    .step-card::before {
+      counter-increment: steps;
+      content: counter(steps);
+      position: absolute;
+      top: -16px; left: 50%; transform: translateX(-50%);
+      width: 36px; height: 36px;
+      background: var(--blue-mid);
+      color: var(--white);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-heading);
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(26,63,159,0.3);
+    }
+    .step-card:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+    .step-icon { font-size: 2.4rem; margin-bottom: 16px; margin-top: 8px; }
+    .step-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--blue-deep); margin-bottom: 10px; }
+    .step-card p { font-size: 0.84rem; color: var(--text-body); line-height: 1.7; }
+
+    /* Eligibility */
+    .eligibility-section { padding: 90px 0; background: var(--soft-bg); }
+    .elig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .elig-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 40px 32px;
+      border: 1px solid var(--gray-200);
+      box-shadow: var(--shadow-sm);
+    }
+    .elig-card h3 { font-size: 1.1rem; font-weight: 800; color: var(--blue-deep); margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--gray-200); }
+    .elig-table { width: 100%; }
+    .elig-table tr:nth-child(even) td { background: var(--soft-bg); }
+    .elig-table td { padding: 10px 12px; font-size: 0.86rem; color: var(--text-body); border-radius: 4px; }
+    .elig-table td:first-child { font-weight: 700; color: var(--blue-deep); width: 45%; }
+    .req-list { display: flex; flex-direction: column; gap: 12px; }
+    .req-item { display: flex; align-items: flex-start; gap: 12px; font-size: 0.88rem; color: var(--text-body); line-height: 1.6; }
+    .req-item::before { content: '📄'; flex-shrink: 0; }
+
+    /* Fee Payment */
+    .fee-section { padding: 90px 0; }
+    .fee-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+    .fee-card {
+      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      border-radius: var(--radius-md);
+      padding: 48px 36px;
+      color: var(--white);
+    }
+    .fee-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; }
+    .fee-card p { font-size: 0.9rem; opacity: 0.8; margin-bottom: 28px; }
+    .fee-options { display: flex; flex-direction: column; gap: 12px; }
+    .fee-option {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius-sm);
+      padding: 14px 18px;
+      display: flex; align-items: center; gap: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .fee-option:hover { background: rgba(255,255,255,0.2); }
+    .fee-option span { font-size: 1.3rem; }
+
+    /* Application Form */
+    .form-section { background: var(--soft-bg); border-radius: var(--radius-md); padding: 40px 36px; border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); }
+    .form-section h3 { font-size: 1.2rem; font-weight: 800; color: var(--blue-deep); margin-bottom: 6px; }
+    .form-section > p { font-size: 0.88rem; color: var(--text-body); margin-bottom: 28px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-family: var(--font-heading); font-size: 0.8rem; font-weight: 700; color: var(--gray-800); margin-bottom: 7px; letter-spacing: 0.04em; }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      background: var(--white);
+      transition: var(--transition);
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--blue-mid);
+      box-shadow: 0 0 0 3px rgba(26,63,159,0.1);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-submit { width: 100%; padding: 15px; font-family: var(--font-heading); font-size: 1rem; font-weight: 700; background: var(--blue-mid); color: var(--white); border: none; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); margin-top: 8px; }
+    .form-submit:hover { background: var(--blue-deep); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,63,159,0.3); }
+    #formSuccess { display: none; background: #f0fdf4; border: 1px solid #86efac; border-radius: var(--radius-sm); padding: 16px 20px; color: #16a34a; font-weight: 600; font-size: 0.9rem; margin-top: 16px; }
+
+    /* Download */
+    .download-section { padding: 60px 0; }
+    .download-card {
+      background: linear-gradient(135deg, var(--gold-pale), #fff8e0);
+      border: 2px solid rgba(201,148,26,0.25);
+      border-radius: var(--radius-md);
+      padding: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .download-text h3 { font-size: 1.3rem; font-weight: 800; color: var(--blue-deep); margin-bottom: 8px; }
+    .download-text p { font-size: 0.9rem; color: var(--text-body); }
+
+    @media (max-width: 1024px) {
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .steps-grid { grid-template-columns: 1fr 1fr; }
+      .elig-grid { grid-template-columns: 1fr; }
+      .fee-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .download-card { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .steps-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-logo"><img src="Screenshot 2026-05-10 172615.png" alt="The TVS School Logo" class="logo-img" /></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="academics.html" class="nav-link">Academics</a>
+        <a href="infrastructure.html" class="nav-link">Infrastructure</a>
+        <a href="admissions.html" class="nav-link active">Admissions</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="login.html" class="nav-link">Login</a>
+        <a href="admissions.html" class="nav-cta-btn">Apply Now</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- PAGE HERO -->
+  <section class="page-hero">
+    <div class="page-hero-content container">
+      <h1>Admissions 2026–27</h1>
+      <p>Begin your journey at The TVS School. Applications are now open for the new academic year.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a><span>›</span><span>Admissions</span></div>
+    </div>
+  </section>
+
+  <!-- STEPS -->
+  <section class="steps-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">How to Apply</span>
+        <h2 class="section-title">Simple 4-Step Admission Process</h2>
+        <p class="section-subtitle">We've made the process easy, transparent, and stress-free for every family</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-icon">📋</div>
+          <h4>Fill Application</h4>
+          <p>Complete the online application form below or collect a physical form from the school office.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">📎</div>
+          <h4>Submit Documents</h4>
+          <p>Submit all required documents in person or via email to the admissions team.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">📞</div>
+          <h4>Interview &amp; Interaction</h4>
+          <p>Attend a brief interaction session with the student and parents with our admission counselors.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-icon">🎉</div>
+          <h4>Confirmation</h4>
+          <p>Receive your admission confirmation letter and complete fee payment to secure your seat.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ELIGIBILITY -->
+  <section class="eligibility-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Requirements</span>
+        <h2 class="section-title">Eligibility &amp; Requirements</h2>
+      </div>
+      <div class="elig-grid">
+        <div class="elig-card">
+          <h3>📅 Age &amp; Grade Eligibility</h3>
+          <table class="elig-table">
+            <tbody>
+              <tr><td>Grade 1</td><td>Age 5–6 years (as of June 1, 2026)</td></tr>
+              <tr><td>Grade 6</td><td>Passed Grade 5 with 60%+ marks</td></tr>
+              <tr><td>Grade 9</td><td>Passed Grade 8 with 65%+ marks</td></tr>
+              <tr><td>Grade 11 – Science</td><td>Grade 10: 75%+ (Maths &amp; Science)</td></tr>
+              <tr><td>Grade 11 – Commerce</td><td>Grade 10: 65%+ aggregate marks</td></tr>
+              <tr><td>Grade 11 – Arts</td><td>Grade 10: 60%+ aggregate marks</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="elig-card">
+          <h3>📄 Documents Required</h3>
+          <div class="req-list">
+            <div class="req-item">Birth Certificate (attested copy)</div>
+            <div class="req-item">Previous school's Transfer Certificate (TC)</div>
+            <div class="req-item">Last 2 years' Report Cards / Mark Sheets</div>
+            <div class="req-item">Aadhaar Card of student and parent/guardian</div>
+            <div class="req-item">4 recent passport-sized photographs</div>
+            <div class="req-item">Community / Caste Certificate (if applicable)</div>
+            <div class="req-item">Medical fitness certificate from a registered doctor</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORM & FEE -->
+  <section class="fee-section section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Apply &amp; Pay</span>
+        <h2 class="section-title">Online Application &amp; Fee Payment</h2>
+      </div>
+      <div class="fee-grid">
+        <div class="form-section">
+          <h3>Online Application Form</h3>
+          <p>Fill in the details below and our admissions team will contact you within 48 hours.</p>
+          <form id="admissionForm" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label for="studentName">Student Name *</label><input type="text" id="studentName" placeholder="Full name" required /></div>
+              <div class="form-group"><label for="dob">Date of Birth *</label><input type="date" id="dob" required /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="applyGrade">Applying for Grade *</label>
+                <select id="applyGrade" required>
+                  <option value="">Select Grade</option>
+                  <option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option>
+                  <option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 10</option>
+                  <option>Grade 11 – Science</option><option>Grade 11 – Arts</option><option>Grade 11 – Commerce</option>
+                  <option>Grade 12 – Science</option><option>Grade 12 – Arts</option><option>Grade 12 – Commerce</option>
+                </select>
+              </div>
+              <div class="form-group"><label for="prevSchool">Previous School *</label><input type="text" id="prevSchool" placeholder="School name" required /></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="parentName">Parent/Guardian Name *</label><input type="text" id="parentName" placeholder="Full name" required /></div>
+              <div class="form-group"><label for="parentPhone">Contact Number *</label><input type="tel" id="parentPhone" placeholder="+91 XXXXX XXXXX" required /></div>
+            </div>
+            <div class="form-group"><label for="parentEmail">Email Address *</label><input type="email" id="parentEmail" placeholder="email@example.com" required /></div>
+            <div class="form-group"><label for="address">Residential Address</label><textarea id="address" rows="3" placeholder="Full address with pincode"></textarea></div>
+            <button type="submit" class="form-submit" id="submitAdmission">Submit Application →</button>
+            <div id="formSuccess">✓ Application submitted successfully! We'll contact you within 48 hours.</div>
+          </form>
+        </div>
+        <div class="fee-card">
+          <h3>💳 Online Fee Payment</h3>
+          <p>Securely pay your admission fee and term fees through our trusted payment partners. (Demo placeholder)</p>
+          <div class="fee-options">
+            <div class="fee-option"><span>🏦</span> Net Banking</div>
+            <div class="fee-option"><span>💳</span> Debit / Credit Card</div>
+            <div class="fee-option"><span>📱</span> UPI Payment</div>
+            <div class="fee-option"><span>📲</span> Mobile Wallets</div>
+          </div>
+          <br/>
+          <div style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:var(--radius-sm);padding:20px;margin-top:12px;">
+            <p style="font-size:0.8rem;opacity:0.7;line-height:1.6;">🔒 All transactions are encrypted and processed securely. The school does not store any card or banking information.</p>
+          </div>
+          <br/>
+          <div style="background:var(--gold-pale);border-radius:var(--radius-sm);padding:20px;">
+            <h4 style="font-family:var(--font-heading);font-size:0.9rem;font-weight:800;color:var(--blue-deep);margin-bottom:8px;">📌 Important Dates</h4>
+            <p style="font-size:0.84rem;color:var(--text-body);">Application Opens: <strong>Jan 15, 2026</strong></p>
+            <p style="font-size:0.84rem;color:var(--text-body);">Last Date: <strong>Mar 31, 2026</strong></p>
+            <p style="font-size:0.84rem;color:var(--text-body);">Interaction Session: <strong>Apr 10–20, 2026</strong></p>
+            <p style="font-size:0.84rem;color:var(--text-body);">Classes Begin: <strong>Jun 1, 2026</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD FORM -->
+  <section class="download-section">
+    <div class="container">
+      <div class="download-card">
+        <div class="download-text">
+          <h3>📥 Download Admission Form</h3>
+          <p>Prefer a physical form? Download our admission brochure and form, fill it in, and submit it at the school office.</p>
+        </div>
+        <a href="#" class="btn btn-gold" id="downloadFormBtn" onclick="alert('In the live version, this will download the PDF form.')">Download Form (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="Screenshot 2026-05-10 172615.png" alt="The TVS School" class="footer-logo" />
+          <p>Shaping bright futures through excellence in education, values, and holistic development.</p>
+          <div class="social-links">
+            <a href="#" class="social-icon" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+            <a href="#" class="social-icon" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="#" class="social-icon" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          </div>
+        </div>
+        <div class="footer-links"><h4>Quick Links</h4><ul><li><a href="about.html">About Us</a></li><li><a href="academics.html">Academics</a></li><li><a href="infrastructure.html">Infrastructure</a></li><li><a href="admissions.html">Admissions</a></li><li><a href="events.html">Events</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div class="footer-links"><h4>Admissions</h4><ul><li><a href="#steps">How to Apply</a></li><li><a href="#eligibility">Eligibility</a></li><li><a href="#form">Application Form</a></li><li><a href="#download">Download Form</a></li></ul></div>
+        <div class="footer-contact"><h4>Contact Us</h4><p>📍 The TVS School, Madurai, Tamil Nadu</p><p>📞 +91 98765 43210</p><p>✉️ info@tvsschool.edu.in</p><p>🕐 Mon–Sat: 8:00 AM – 4:00 PM</p></div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 The TVS School. All rights reserved.</p>
+        <p>Website Demo Designed by <strong>Ahamed &amp; CO</strong></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>
